@@ -1,0 +1,1 @@
+import{_ as e,b as t,t as n,w as r,y as i}from"./UryangWooxPage-CEN3UgrJ.js";var a=r(t(),1),o=i(),s=e();o.createRoot(document.getElementById(`root`)).render(s.jsx(a.StrictMode,{children:s.jsx(n,{})}));

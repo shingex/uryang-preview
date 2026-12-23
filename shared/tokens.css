@@ -1,0 +1,262 @@
+/* ==========================================================================
+   URYANG Design System — Unified Color Tokens (Single Source of Truth)
+   Shared by all React routes (/uryang, /uryang-preview/woox/, /uryang/pricing,
+   /uryang/glass-demo), the shared Header/Drawer (/uryang-preview/shared/header.css),
+   and all static documentation pages (/uryang-preview/docs/*.html).
+
+   RULES:
+   - Raw color values (#hex / rgba) belong ONLY in this file.
+   - Components and page stylesheets MUST consume semantic --ur-* tokens.
+   - Neutral hierarchy is strictly converged into 4 surface levels,
+     4 WCAG-AA text levels, and 3 border levels in both Dark and Light modes.
+   ========================================================================== */
+
+:root,
+.uryang-root,
+.uryang-root[data-theme="dark"],
+.ur-shared-header,
+.ur-shared-header[data-theme="dark"],
+.ur-shared-drawer,
+.ur-shared-drawer[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* ------------------------------------------------------------------------
+     1. Static Tokens (Fixed across themes: brand marks & Electric Jade bands)
+     ------------------------------------------------------------------------ */
+  --ur-jade-brand: #00DFA5;
+  --ur-ink-brand: #0A0C0B;
+  --ur-ink-brand-hover: #1A201E;
+  --ur-ink-brand-secondary: rgba(10, 12, 11, 0.76);
+  --ur-ink-brand-line: rgba(10, 12, 11, 0.28);
+  --ur-ink-brand-line-strong: rgba(10, 12, 11, 0.42);
+  --ur-white-static: #FFFFFF;
+  --ur-black-static: #000000;
+  --ur-mist-brand: #FFFFFF;
+
+  /* ------------------------------------------------------------------------
+     2. Neutral Surfaces — 4-Step Obsidian Slate Elevation
+        L0 Canvas (#090B0B) -> L1 Subtle/Band (#101314) ->
+        L2 Card/Surface (#161A1B) -> L3 Hover/Raised (#1E2324) -> L4 (#272D2F)
+     ------------------------------------------------------------------------ */
+  --ur-bg: #090B0B;
+  --ur-bg-subtle: #101314;
+  --ur-surface: #161A1B;
+  --ur-surface-2: #1E2324;
+  --ur-surface-3: #272D2F;
+
+  /* ------------------------------------------------------------------------
+     3. Neutral Text & Icons — 4-Step WCAG AA Verified Ink Scale
+        Heading (#F5F7F7) -> Body (#DCE0E2) -> Secondary (#A6AEB1) -> Muted (#868F92)
+        All 4 levels pass WCAG AA (>= 4.5:1) on L0..L3 surfaces.
+     ------------------------------------------------------------------------ */
+  --ur-heading: #F5F7F7;
+  --ur-text: #DCE0E2;
+  --ur-text-secondary: #A6AEB1;
+  --ur-text-muted: #868F92;
+
+  /* ------------------------------------------------------------------------
+     4. Neutral Borders, Dividers & Grids — 3-Step Hairline Scale
+     ------------------------------------------------------------------------ */
+  --ur-border: rgba(255, 255, 255, 0.08);
+  --ur-border-card: rgba(255, 255, 255, 0.14);
+  --ur-border-strong: rgba(255, 255, 255, 0.24);
+  --ur-grid-line: rgba(255, 255, 255, 0.04);
+  --ur-chart-grid: rgba(255, 255, 255, 0.07);
+  --ur-chart-axis: #868F92;
+  --ur-btc: #8E979A;
+
+  /* ------------------------------------------------------------------------
+     5. Neutral Interactive Overlays, Glass & Scrims
+     ------------------------------------------------------------------------ */
+  --ur-hover-tint: rgba(255, 255, 255, 0.07);
+  --ur-surface-glass: rgba(9, 11, 11, 0.86);
+  --ur-hud-bg: rgba(16, 19, 20, 0.88);
+  --ur-backdrop: rgba(6, 9, 9, 0.72);
+  --ur-menu-glass: rgba(16, 19, 20, 0.62);
+  --ur-menu-glass-border: rgba(255, 255, 255, 0.20);
+  --ur-hero-card-front: rgba(16, 19, 20, 0.54);
+  --ur-hero-card-back: rgba(16, 19, 20, 0.74);
+  --ur-hero-card-border: rgba(255, 255, 255, 0.18);
+  --ur-hero-card-highlight: rgba(255, 255, 255, 0.10);
+  --ur-shadow-panel: 0 28px 64px -28px rgba(0, 0, 0, 0.72);
+  --ur-modal-shadow-filter: drop-shadow(0 32px 64px rgba(0, 0, 0, 0.56));
+  --ur-hero-scrim:
+    linear-gradient(90deg, rgba(9, 11, 11, 0.88) 0%, rgba(9, 11, 11, 0.52) 44%, rgba(9, 11, 11, 0.16) 76%, rgba(9, 11, 11, 0.24) 100%),
+    linear-gradient(180deg, rgba(9, 11, 11, 0.62) 0%, rgba(9, 11, 11, 0.0) 20%, rgba(9, 11, 11, 0.0) 68%, #090B0B 100%);
+
+  /* Capability 3D Optical Glass Cards (matched to rendered backdrop art) */
+  --ur-cap-card-bg: linear-gradient(180deg, #131617 0%, #151819 52%, #161A1B 100%);
+  --ur-cap-veil: linear-gradient(180deg, rgba(22, 26, 27, 0) 0%, rgba(22, 26, 27, 0.42) 30%, rgba(22, 26, 27, 0.90) 64%, #161A1B 100%);
+  --ur-cap-ambient: radial-gradient(ellipse 78% 42% at 50% 48%, rgba(0, 223, 165, 0.085) 0%, transparent 74%);
+  --ur-cap-index-fg: rgba(245, 247, 247, 0.80);
+
+  /* ------------------------------------------------------------------------
+     6. Brand & Semantic Accents (Preserved)
+     ------------------------------------------------------------------------ */
+  --ur-accent: #00DFA5;
+  --ur-accent-text: #00DFA5;
+  --ur-accent-hover: #38EBC0;
+  --ur-accent-active: #00C892;
+  --ur-accent-fg: #0A0C0B;
+  --ur-accent-soft: rgba(0, 223, 165, 0.10);
+  --ur-accent-soft-2: rgba(0, 223, 165, 0.20);
+  --ur-accent-hover-ring: rgba(0, 223, 165, 0.52);
+  --ur-accent-glow: rgba(0, 223, 165, 0.18);
+  --ur-accent-glow-strong: rgba(0, 223, 165, 0.45);
+  --ur-accent-rgb: 0, 223, 165;
+  --ur-border-accent: #00DFA5;
+  --ur-border-core: rgba(0, 223, 165, 0.45);
+  --ur-outline-ink-hover: color-mix(in srgb, var(--ur-jade-brand) 90%, var(--ur-ink-brand) 10%);
+
+  --ur-danger: #F26B72;
+  --ur-danger-soft: rgba(242, 107, 114, 0.14);
+  --ur-warning: #E5B567;
+
+  /* Chart & Motion Canvas Tokens */
+  --ur-chart-line: #00DFA5;
+  --ur-chart-area-top: rgba(0, 223, 165, 0.16);
+  --ur-chart-area-bottom: rgba(0, 223, 165, 0.0);
+  --ur-star-head: #00DFA5;
+  --ur-star-tail: #009E74;
+  --ur-pixel-1: rgba(0, 223, 165, 0.32);
+  --ur-pixel-2: rgba(0, 223, 165, 0.17);
+  --ur-pixel-3: rgba(220, 224, 226, 0.12);
+  --ur-tick-dim: #161A1B;
+  --ur-tick-dim-top: #272D2F;
+
+  /* Partner Exchange Brand Marks (Hover Reveal) */
+  --ur-brand-binance: #F0B90B;
+  --ur-brand-bybit: #F7A600;
+  --ur-brand-okx: #BCFF2F;
+  --ur-brand-bitmex-red: #FF3B30;
+  --ur-brand-bitmex-blue: #1D8CFF;
+  --ur-brand-deribit: #00C8B0;
+  --ur-brand-wooxpro: #00DE6E;
+  --ur-brand-gate: #2354E6;
+  --ur-brand-gate-accent: #17E6A1;
+
+  /* ------------------------------------------------------------------------
+     7. Docs Semantic Aliases (Consumed by /uryang-preview/docs/src/style.css)
+     ------------------------------------------------------------------------ */
+  --bg: var(--ur-bg);
+  --bg-alt: var(--ur-bg-subtle);
+  --heading: var(--ur-heading);
+  --text: var(--ur-text);
+  --muted: var(--ur-text-muted);
+  --line: var(--ur-border);
+  --accent: var(--ur-accent-text);
+  --btn-bg: var(--ur-accent);
+  --btn-text: var(--ur-accent-fg);
+  --btn-hover: var(--ur-accent-hover);
+  --focus: var(--ur-accent);
+  --tick-dim: var(--ur-tick-dim);
+  --tick-dim-top: var(--ur-tick-dim-top);
+}
+
+:root[data-theme="light"],
+.uryang-root[data-theme="light"],
+.ur-shared-header[data-theme="light"],
+.ur-shared-drawer[data-theme="light"] {
+  color-scheme: light;
+
+  /* ------------------------------------------------------------------------
+     2. Neutral Surfaces — 4-Step Crisp Architectural Elevation
+        L0 Canvas (#FFFFFF) -> L1 Subtle/Band (#F4F6F8) ->
+        L2 Card/Surface (#FFFFFF) -> L3 Inset/Hover (#ECEFF2) -> L4 (#E1E5EA)
+     ------------------------------------------------------------------------ */
+  --ur-bg: #FFFFFF;
+  --ur-bg-subtle: #F4F6F8;
+  --ur-surface: #FFFFFF;
+  --ur-surface-2: #ECEFF2;
+  --ur-surface-3: #E1E5EA;
+
+  /* ------------------------------------------------------------------------
+     3. Neutral Text & Icons — 4-Step WCAG AA Verified Ink Scale
+        Heading (#111315) -> Body (#22262A) -> Secondary (#4E555D) -> Muted (#636B74)
+        All 4 levels pass WCAG AA (>= 4.5:1) on L0..L3 surfaces.
+     ------------------------------------------------------------------------ */
+  --ur-heading: #111315;
+  --ur-text: #22262A;
+  --ur-text-secondary: #4E555D;
+  --ur-text-muted: #636B74;
+
+  /* ------------------------------------------------------------------------
+     4. Neutral Borders, Dividers & Grids — 3-Step Hairline Scale
+     ------------------------------------------------------------------------ */
+  --ur-border: rgba(17, 19, 21, 0.08);
+  --ur-border-card: rgba(17, 19, 21, 0.14);
+  --ur-border-strong: rgba(17, 19, 21, 0.26);
+  --ur-grid-line: rgba(17, 19, 21, 0.04);
+  --ur-chart-grid: rgba(17, 19, 21, 0.07);
+  --ur-chart-axis: #636B74;
+  --ur-btc: #636B74;
+
+  /* ------------------------------------------------------------------------
+     5. Neutral Interactive Overlays, Glass & Scrims
+     ------------------------------------------------------------------------ */
+  --ur-hover-tint: rgba(17, 19, 21, 0.05);
+  --ur-surface-glass: rgba(255, 255, 255, 0.88);
+  --ur-hud-bg: rgba(255, 255, 255, 0.92);
+  --ur-backdrop: rgba(17, 19, 21, 0.44);
+  --ur-menu-glass: rgba(255, 255, 255, 0.72);
+  --ur-menu-glass-border: rgba(17, 19, 21, 0.16);
+  --ur-hero-card-front: rgba(255, 255, 255, 0.58);
+  --ur-hero-card-back: rgba(255, 255, 255, 0.76);
+  --ur-hero-card-border: rgba(17, 19, 21, 0.16);
+  --ur-hero-card-highlight: rgba(255, 255, 255, 0.85);
+  --ur-shadow-panel: 0 24px 52px -28px rgba(17, 19, 21, 0.14);
+  --ur-modal-shadow-filter: drop-shadow(0 28px 56px rgba(17, 19, 21, 0.22));
+  --ur-hero-scrim:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.56) 44%, rgba(255, 255, 255, 0.10) 76%, rgba(255, 255, 255, 0.16) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.0) 18%, rgba(255, 255, 255, 0.0) 70%, #FFFFFF 100%);
+
+  /* Capability 3D Optical Glass Cards (matched to rendered backdrop art) */
+  --ur-cap-card-bg: linear-gradient(180deg, #DFE3E7 0%, #E7EBEE 52%, #ECEFF2 100%);
+  --ur-cap-veil: linear-gradient(180deg, rgba(236, 239, 242, 0) 0%, rgba(236, 239, 242, 0.46) 30%, rgba(236, 239, 242, 0.90) 64%, #ECEFF2 100%);
+  --ur-cap-ambient: radial-gradient(ellipse 78% 42% at 50% 48%, rgba(0, 223, 165, 0.075) 0%, transparent 74%);
+  --ur-cap-index-fg: rgba(17, 19, 21, 0.72);
+
+  /* ------------------------------------------------------------------------
+     6. Brand & Semantic Accents (Preserved)
+     ------------------------------------------------------------------------ */
+  --ur-accent: #00DFA5;
+  --ur-accent-text: #00A87C;
+  --ur-accent-hover: #00C994;
+  --ur-accent-active: #00B383;
+  --ur-accent-fg: #0A0C0B;
+  --ur-accent-soft: rgba(0, 223, 165, 0.14);
+  --ur-accent-soft-2: rgba(0, 223, 165, 0.24);
+  --ur-accent-hover-ring: rgba(0, 223, 165, 0.52);
+  --ur-accent-glow: rgba(0, 223, 165, 0.18);
+  --ur-accent-glow-strong: rgba(0, 223, 165, 0.45);
+  --ur-accent-rgb: 0, 223, 165;
+  --ur-border-accent: #00DFA5;
+  --ur-border-core: rgba(17, 19, 21, 0.24);
+
+  --ur-danger: #C53A44;
+  --ur-danger-soft: rgba(197, 58, 68, 0.11);
+  --ur-warning: #A66E1B;
+
+  /* Chart & Motion Canvas Tokens */
+  --ur-chart-line: #00DFA5;
+  --ur-chart-area-top: rgba(0, 223, 165, 0.22);
+  --ur-chart-area-bottom: rgba(0, 223, 165, 0.0);
+  --ur-star-head: #00DFA5;
+  --ur-star-tail: #00C490;
+  --ur-pixel-1: rgba(0, 168, 124, 0.26);
+  --ur-pixel-2: rgba(0, 223, 165, 0.20);
+  --ur-pixel-3: rgba(17, 19, 21, 0.09);
+  --ur-tick-dim: #ECEFF2;
+  --ur-tick-dim-top: #D4DAE0;
+
+  /* Partner Exchange Brand Marks (Hover Reveal) */
+  --ur-brand-binance: #C99400;
+  --ur-brand-bybit: #E09200;
+  --ur-brand-okx: #54A600;
+  --ur-brand-bitmex-red: #E5322D;
+  --ur-brand-bitmex-blue: #0066DB;
+  --ur-brand-deribit: #009B88;
+  --ur-brand-wooxpro: #00B359;
+  --ur-brand-gate: #1A45C8;
+  --ur-brand-gate-accent: #00A87C;
+}

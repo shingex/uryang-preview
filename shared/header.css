@@ -1,0 +1,580 @@
+/* ==========================================================================
+   Uryang Shared Top Navigation Component (Single Source of Truth)
+   Reused identically by React routes (/uryang, /uryang/pricing) and all
+   static documentation subpages (/uryang-preview/docs/*.html).
+   ========================================================================== */
+
+@font-face {
+  font-family: "Geist";
+  src: url("/uryang-preview/assets/fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+[data-uryang-header],
+.ur-shared-header-host {
+  display: contents;
+}
+
+.ur-shared-header,
+.ur-shared-drawer {
+  --sh-font-sans: "Geist", "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --sh-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Mapped 1:1 from Single Source of Truth (/uryang-preview/shared/tokens.css) */
+  --sh-bg: var(--ur-bg);
+  --sh-bg-glass: var(--ur-surface-glass);
+  --sh-surface: var(--ur-surface);
+  --sh-heading: var(--ur-heading);
+  --sh-text: var(--ur-text);
+  --sh-text-secondary: var(--ur-text-secondary);
+  --sh-text-muted: var(--ur-text-muted);
+  --sh-border: var(--ur-border);
+  --sh-border-card: var(--ur-border-card);
+  --sh-border-accent: var(--ur-border-accent);
+  --sh-accent: var(--ur-accent);
+  --sh-accent-text: var(--ur-accent-text);
+  --sh-accent-hover: var(--ur-accent-hover);
+  --sh-accent-fg: var(--ur-accent-fg);
+  --sh-accent-soft: var(--ur-accent-soft);
+  --sh-menu-glass: var(--ur-menu-glass);
+  --sh-menu-glass-border: var(--ur-menu-glass-border);
+  --sh-menu-highlight: var(--ur-hero-card-highlight);
+  --sh-menu-hover: var(--ur-hover-tint);
+
+  font-family: var(--sh-font-sans);
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ur-shared-header *,
+.ur-shared-header *::before,
+.ur-shared-header *::after,
+.ur-shared-drawer *,
+.ur-shared-drawer *::before,
+.ur-shared-drawer *::after {
+  box-sizing: border-box;
+}
+
+/* Sticky Top Bar (Never apply backdrop-filter directly on <header> so dropdown frosted glass works) */
+.ur-shared-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  width: 100%;
+  background: transparent;
+}
+
+.ur-sh-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--sh-bg);
+  transition: background-color 200ms var(--sh-ease), backdrop-filter 200ms var(--sh-ease);
+}
+
+.ur-shared-header.is-scrolled .ur-sh-backdrop {
+  background-color: var(--sh-bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Fixed 1160px Grid — 44px exact Logo->Nav gap on desktop */
+.ur-sh-inner {
+  width: 100%;
+  max-width: 1160px;
+  height: 72px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 20px;
+}
+
+@media (min-width: 640px) {
+  .ur-sh-inner {
+    padding-inline: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ur-sh-inner {
+    grid-template-columns: auto 1fr auto;
+    gap: 44px;
+  }
+}
+
+/* Col 1: Brand Logo */
+.ur-sh-brand {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  flex-shrink: 0;
+  justify-self: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 150ms var(--sh-ease);
+}
+
+.ur-sh-brand:hover {
+  opacity: 0.85;
+}
+
+.ur-sh-brand img {
+  display: block;
+  width: 119px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.ur-shared-header[data-theme="dark"] .ur-sh-logo-light,
+.ur-shared-header[data-theme="light"] .ur-sh-logo-dark {
+  display: none;
+}
+
+/* Col 2: Left-Aligned Desktop Nav + Sliding Bottom Chamfer Indicator */
+.ur-sh-nav {
+  position: relative;
+  display: none;
+  align-items: center;
+  justify-self: start;
+  gap: 24px;
+  height: 100%;
+}
+
+@media (min-width: 1024px) {
+  .ur-sh-nav {
+    display: flex;
+  }
+}
+
+.ur-sh-nav-item {
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  white-space: nowrap;
+  font-family: var(--sh-font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: -0.01em;
+  color: var(--sh-text-secondary);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 150ms var(--sh-ease);
+}
+
+.ur-sh-nav-item:hover,
+.ur-sh-nav-item:focus-visible {
+  color: var(--sh-heading);
+  outline: none;
+}
+
+.ur-sh-nav-item[aria-current="page"] {
+  color: var(--sh-heading);
+  font-weight: 600;
+}
+
+.ur-sh-indicator {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  pointer-events: none;
+  background-color: var(--sh-accent);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 5px 100%, 0 calc(100% - 5px));
+  opacity: 0;
+  will-change: transform, width, opacity;
+}
+
+.ur-sh-indicator[data-ready="true"] {
+  transition:
+    transform 240ms var(--sh-ease),
+    width 240ms var(--sh-ease),
+    opacity 160ms var(--sh-ease);
+}
+
+/* Col 3: Right Tools — Unified 36px height + 7px 45° bottom-left chamfer */
+.ur-sh-tools {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 10px;
+}
+
+.ur-sh-chamfer {
+  --sh-cut: 7px;
+  display: inline-flex;
+  height: 36px;
+  padding: 1px;
+  background-color: var(--sh-border-card);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, var(--sh-cut) 100%, 0 calc(100% - var(--sh-cut)));
+  transition: background-color 150ms var(--sh-ease);
+  flex-shrink: 0;
+}
+
+.ur-sh-chamfer:hover,
+.ur-sh-chamfer[data-open="true"],
+.ur-sh-chamfer:focus-within {
+  background-color: var(--sh-border-accent);
+}
+
+.ur-sh-chamfer-sq {
+  width: 36px;
+}
+
+.ur-sh-chamfer-inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--sh-surface);
+  color: var(--sh-text);
+  cursor: pointer;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, calc(var(--sh-cut) - 0.6px) 100%, 0 calc(100% - calc(var(--sh-cut) - 0.6px)));
+  transition: background-color 150ms var(--sh-ease), color 150ms var(--sh-ease);
+}
+
+.ur-sh-theme-btn:hover,
+.ur-sh-theme-btn:focus-visible {
+  color: var(--sh-accent-text);
+  outline: none;
+}
+
+.ur-sh-theme-btn svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+/* Compact 60x36 Language Selector + Right-Aligned 108px Frosted-Glass Popover */
+.ur-sh-lang {
+  position: relative;
+  width: 60px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+.ur-sh-lang > .ur-sh-chamfer {
+  width: 100%;
+}
+
+.ur-sh-lang-trigger {
+  gap: 3px;
+  padding: 0 8px 0 10px;
+  font-family: var(--sh-font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--sh-heading);
+  white-space: nowrap;
+}
+
+.ur-sh-lang-trigger:focus-visible {
+  outline: none;
+}
+
+.ur-sh-lang-chevron {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--sh-text-muted);
+  transition: transform 150ms var(--sh-ease), color 150ms var(--sh-ease);
+}
+
+.ur-sh-lang[data-open="true"] .ur-sh-lang-chevron {
+  transform: rotate(180deg);
+  color: var(--sh-accent-text);
+}
+
+.ur-sh-lang-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 108px;
+  z-index: 60;
+}
+
+.ur-sh-lang-popover[hidden] {
+  display: none;
+}
+
+@keyframes ur-sh-menu-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.ur-sh-lang-menu {
+  --sh-cut: 10px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 5px;
+  background-color: var(--sh-menu-glass);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  box-shadow: inset 0 1px 0 var(--sh-menu-highlight);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, var(--sh-cut) 100%, 0 calc(100% - var(--sh-cut)));
+  animation: ur-sh-menu-fade 120ms ease-out;
+}
+
+.ur-sh-lang-menu::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background-color: var(--sh-menu-glass-border);
+  clip-path: polygon(
+    evenodd,
+    0 0,
+    100% 0,
+    100% 100%,
+    var(--sh-cut) 100%,
+    0 calc(100% - var(--sh-cut)),
+    0 0,
+    1px 1px,
+    1px calc(100% - var(--sh-cut) - 0.414px),
+    calc(var(--sh-cut) + 0.414px) calc(100% - 1px),
+    calc(100% - 1px) calc(100% - 1px),
+    calc(100% - 1px) 1px,
+    1px 1px
+  );
+}
+
+.ur-sh-lang-option {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  height: 34px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--sh-font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+  color: var(--sh-text-secondary);
+  cursor: pointer;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 5px 100%, 0 calc(100% - 5px));
+  transition: background-color 120ms var(--sh-ease), color 120ms var(--sh-ease);
+}
+
+.ur-sh-lang-option:hover,
+.ur-sh-lang-option:focus-visible {
+  background-color: var(--sh-menu-hover);
+  color: var(--sh-heading);
+  outline: none;
+}
+
+.ur-sh-lang-option[aria-selected="true"] {
+  background-color: var(--sh-accent-soft);
+  color: var(--sh-accent-text);
+  font-weight: 600;
+}
+
+.ur-sh-lang-dot {
+  display: none;
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  background-color: var(--sh-accent);
+}
+
+.ur-sh-lang-option[aria-selected="true"] .ur-sh-lang-dot {
+  display: inline-block;
+}
+
+/* Primary Chamfered CTA (exact 36px height, min-width 96px, 7px chamfer) */
+.ur-sh-cta {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  min-width: 96px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--sh-accent);
+  color: var(--sh-accent-fg);
+  font-family: var(--sh-font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 7px 100%, 0 calc(100% - 7px));
+  transition: background-color 150ms var(--sh-ease);
+}
+
+@media (min-width: 640px) {
+  .ur-sh-cta {
+    display: inline-flex;
+  }
+}
+
+.ur-sh-cta:hover,
+.ur-sh-cta:focus-visible {
+  background-color: var(--sh-accent-hover);
+  color: var(--sh-accent-fg);
+  outline: none;
+}
+
+/* Mobile Menu Button */
+.ur-sh-menu-wrap {
+  display: inline-flex;
+}
+
+@media (min-width: 1024px) {
+  .ur-sh-menu-wrap {
+    display: none;
+  }
+}
+
+.ur-sh-menu-btn {
+  color: var(--sh-heading);
+}
+
+.ur-sh-menu-btn svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+/* Mobile comfortable 44x44 tap targets (<640px); desktop remains pixel-locked 36x36 */
+@media (max-width: 639px) {
+  .ur-sh-tools {
+    gap: 8px;
+  }
+  .ur-sh-chamfer {
+    height: 44px;
+  }
+  .ur-sh-chamfer-sq {
+    width: 44px;
+  }
+  .ur-sh-lang {
+    width: 64px;
+    height: 44px;
+  }
+}
+
+/* Mobile Navigation Panel */
+.ur-sh-mobile-panel {
+  border-top: 1px solid var(--sh-border-card);
+  background-color: var(--sh-surface);
+  padding: 16px 20px;
+}
+
+.ur-sh-mobile-panel[hidden] {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .ur-sh-mobile-panel {
+    display: none !important;
+  }
+}
+
+.ur-sh-mobile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ur-sh-mobile-link {
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  font-family: var(--sh-font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--sh-text-secondary);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 150ms var(--sh-ease);
+}
+
+.ur-sh-mobile-link:hover {
+  color: var(--sh-heading);
+}
+
+.ur-sh-mobile-link[aria-current="page"] {
+  color: var(--sh-heading);
+  font-weight: 600;
+}
+
+.ur-sh-mobile-bar {
+  display: none;
+  width: 4px;
+  height: 16px;
+  margin-right: 10px;
+  flex-shrink: 0;
+  background-color: var(--sh-accent);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 4px 100%, 0 calc(100% - 4px));
+}
+
+.ur-sh-mobile-link[aria-current="page"] .ur-sh-mobile-bar {
+  display: inline-block;
+}
+
+.ur-sh-mobile-cta-wrap {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--sh-border);
+}
+
+.ur-sh-mobile-cta {
+  display: flex;
+  width: 100%;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--sh-accent);
+  color: var(--sh-accent-fg);
+  font-family: var(--sh-font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 7px 100%, 0 calc(100% - 7px));
+  transition: background-color 150ms var(--sh-ease);
+}
+
+.ur-sh-mobile-cta:hover {
+  background-color: var(--sh-accent-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ur-sh-backdrop,
+  .ur-sh-indicator,
+  .ur-sh-lang-menu,
+  .ur-sh-lang-chevron {
+    animation: none !important;
+    transition: none !important;
+  }
+}
